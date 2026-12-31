@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>hotel Dashboard</h1>
+    <a href="{% url "register_hotel" %}">Register</a>
+    <h3>my hotels</h3>
+    <hr>
+    {% for hotel in hotels %}   
+    <div>
+        <p>{{hotel.hotel_name}}</p>
+        <p>{{hotel.hotel_owner}}</p>
+        <p>{{hotel.hotel_city}}</p>
+
+        {% if hotel.hotel_images %}
+        <!-- <img src="{{hotel.hotel_images.url}}" width="150"> -->
+        {% endif %}
+
+        <a href="{% url 'edit_hotel' hotel.id %}">Edit</a>
+        <a href="{% url 'delete_hotel' hotel.id %}">Delete</a>
+
+      
+
+    </div>
+        <hr>
+    {% endfor %}
+
+
+
+</body>
+</html>
