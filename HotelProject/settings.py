@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'hotels',
     'accounts',
+    'rooms',
 ]
 
 AUTH_USER_MODEL = 'accounts.User'
