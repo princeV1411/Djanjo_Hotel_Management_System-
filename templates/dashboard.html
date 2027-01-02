@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}BASE Dashboard{% endblock title %}
+{% block css %}
+<style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+         nav {
+            width: 100%;
+            height: 10vh;
+            background: rgb(0, 0, 0);
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            /* backdrop-filter: blur(14px); */
+            /* background-color: rgba(255, 255, 255, 0.7); */
+        }
+         .logMenu {
+            width: 14%;
+            display: flex;
+            align-items: center;
+            justify-content: end;
+        }
+
+        nav .logo {
+            width: fit-content;
+            height: 40px;
+            font-size: 28px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .logo span {
+            color: #536e3e;
+        }
+
+        nav .login {
+            width: 100px;
+            height: 40px;
+            border-radius: 10px;
+            text-align: center;
+            padding: 10px 0;
+            /* color: black; */
+            background: #f5F3EF;
+            transition: 0.2s;
+        }
+
+        .login:hover {
+            transform: scale(95%);
+            cursor: pointer;
+        }
+
+        .login a {
+            text-decoration: none;
+            color:black;
+            font-weight: 500;
+        }
+        .main {
+            /* margin-top: 10vh; */
+            width: 100%;
+            height: 90vh;
+            display: flex;
+            padding: 0;
+        }
+        
+        menu{
+            width: 25%;
+            height: 90vh;
+            padding: 16px;
+            /* border: 1px solid black; */
+            /* border-right: 1px solid black; */
+            box-shadow: 1px 0px 10px 0 gray;
+        }
+        
+        input{
+            width: 80%;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid black;
+        }
+        
+        menu li{
+            font-size: 18px;
+            margin-bottom: 10px;
+            margin-left: 20px;
+            letter-spacing: 2px;
+        }
+        
+        
+        
+        .right {
+            width: 75%;
+            height: 90vh;
+            padding: 20px 46px;
+            
+        }
+        
+        .intro {
+            width: 100%;
+            height: 20vh;
+            /* border: 1px solid black; */
+            padding: 20px 46px;
+            margin-bottom: 16px;
+            background-color:#536e3e;
+            color: #ffff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 1px 0px 10px gray ;
+            
+            
+        }
+        .intro p{
+            color: rgb(236, 236, 236);
+            font-weight: 400;
+            font-size: 18px;
+            margin-top: 6px;
+        }
+        
+        .quick {
+            width: 100%;
+            height: 20vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin-bottom: 16px;
+            
+        }
+        .view{
+            width: 100%;
+            height: 40vh;
+            display: flex;
+            justify-content: space-between;
+            /* border: 1px solid black; */
+            padding: 12px;
+            
+            
+            
+        }
+        .chart{
+            width: 60%;
+            /* border: 1px solid black; */
+            height: 100%;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 10px gray ;
+            
+        }
+        .fee{
+            width: 30%;
+            /* border: 1px solid black; */
+            height: 100%;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 1px 0px 10px gray ;
+            
+        }
+        .box {
+            width: 200px;
+            height: 100px;
+            border-radius: 20px;
+            padding: 10px 20px;
+            /* background-color: aliceblue; */
+            /* border: 2px solid rgb(186, 212, 235); */
+            box-shadow: 1px 0px 10px gray ;
+            
+        }
+        .box h3{
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+    </style>
+{% endblock css %}
+{% block content %}
+     <nav>
+            <div class="logo">|__|Hotel-<span>Pro</span></div>
+            <div class="logMenu">
+                <div class="login" onclick="admin()"><a href="/admin/">Log out</a></div>
+            </div>
+        </nav>
+    <div class="main">     
+        <menu>
+            <h2 class="sub-head-mid">Dashboard</h2><br>
+            <input type="search" placeholder="Search" name="search">
+            <br><br>
+            <ul>
+                <li><a href="">My hotels</a></li>
+                <li><a href="">Reservations</a></li>
+                <li><a href="">Rooms</a></li>
+                <li><a href="">Employes</a></li>
+                <li><a href="">Reports</a></li>
+            </ul>
+            
+        </menu>
+        <div class="right">
+            <div class="intro">
+                <div>
+                    <h2>Good afternoon, {{request.user}}</h2>
+                    <p>Here is whats happening at your Hotel today.</p>
+                </div>
+                
+                <div>
+                    <p>{{time}}</p>
+                    <a href="/hotels/Test-dashboard/">Refresh</a>
+                </div>
+            </div>
+            
+            <div class="quick">
+                <div class="box" onclick="go()">
+                    <h3>Total Hotels</h3>
+                    <h2>{{total_hotel}}</h2>
+                </div>
+                
+                <div class="box">
+                    <h3>Feedback</h3>
+                    <h2>{{feedback}}</h2>
+                </div>
+                
+                <div class="box">
+                    <h3>Revenue</h3>
+                    <h2>{{revenu}}</h2>
+                    
+                </div>
+                
+                <div class="box b1">
+                    <h3> Total Profit</h3>
+                    <h2>{{profit}}</h2>
+                </div>
+                
+            </div>
+            
+            <div class="view">
+                <div class="chart">
+                    <h4>Income vs Expense</h4>
+                    <p>Last 6 months trend</p>
+                </div>
+                
+                <div class="fee">
+                    <h4>Fee Collection</h4>
+                    <p>Estimated vs collected · This Month </p>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+
+    <script>
+        // const news = document.getElementsByClassName("chart")
+        //     news.addEventListener("click" , () =>{
+        //     console.log("button click");
+        // });
+        
+        function go(){
+            console.log("button click");
+            window.location.href = "/hotels/dashboard/";
+        
+        }
+
+        // const card1 = document.getElementsByClassName("b1")
+        // card1.addEventListener("click" , () =>{
+        // window.location.href = "/hotels/dashboard";
+        // });
+    </script>
+{% endblock content %}

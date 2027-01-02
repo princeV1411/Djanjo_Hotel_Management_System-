@@ -2,8 +2,11 @@ from django.shortcuts import render ,redirect , get_object_or_404
 from django.contrib.auth.decorators import login_required
 from .forms import HotelRegistrationForm
 from .models import Hotel
+from datetime import datetime
 # Create your views here.
 
+
+# Create Operation--------------------------------------
 @login_required(login_url='/admin')
 def register_hotel(request):
     if request.method == 'POST':
@@ -18,6 +21,8 @@ def register_hotel(request):
         form = HotelRegistrationForm()
         return render(request, 'hotels/register_hotel.html',{'form':form})
 
+
+# Read Operation-------------------------------------------
 @login_required(login_url='/admin')
 def hotel_dashboard(requset):
     hotels = Hotel.objects.filter(
@@ -26,6 +31,20 @@ def hotel_dashboard(requset):
     print(hotels)   
     return render(requset , 'hotels/dashboard.html', {'hotels':hotels})
 
+
+def testing_dashboard(request):
+    hotels = Hotel.objects.filter(hotel_owner= request.user)
+    d_t = datetime.now()
+    context = {
+        'hotel': hotels,
+        'total_hotel':hotels.count(),
+        'time': d_t,
+
+    }
+    return render(request, 'dashboard.html', context)
+
+
+# Update Operation----------------------------------------
 @login_required
 def edit_hotel(request, hotel_id):
     hotel = get_object_or_404(
@@ -47,6 +66,8 @@ def edit_hotel(request, hotel_id):
 
     return render(request, 'hotels/edit_hotel.html',{'form':form})
 
+
+# Delete Operation---------------------------------------
 def delete_hotel(request, hotel_id):
     hotel = get_object_or_404(Hotel, id=hotel_id, hotel_owner=request.user)
     if request.method == "POST":
@@ -55,3 +76,4 @@ def delete_hotel(request, hotel_id):
     
     return render(request, 'hotels/delete_hotel.html', {'hotel':hotel})
     
+
